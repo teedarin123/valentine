@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(#ffd6e7,#fff5fa);
+    transition:1s;
+}
+
+.box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    z-index:2;
+}
+
+h1{
+    color:#ff4f88;
+    margin-bottom:20px;
+}
+
+button{
+    border:none;
+    padding:12px 28px;
+    margin:10px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.yes{
+    background:#ff5c9d;
+    color:white;
+}
+
+.no{
+    background:#ddd;
+}
+
+#message{
+    margin-top:20px;
+    font-size:24px;
+    color:#ff4f88;
+    font-weight:bold;
+}
+
+.heart,.rain{
+    position:absolute;
+    top:-30px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>Will you be my Valentine? 💌💝</h1>
+
+<button class="yes" onclick="yes()">Yes 💖</button>
+<button class="no" onclick="no()">No 😿</button>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+function yes(){
+
+document.body.style.background="linear-gradient(#ffc1dd,#ffeef5)";
+
+document.getElementById("message").innerHTML=
+"OMG I'm so happy right now 💖😊";
+
+setInterval(createHeart,150);
+
+}
+
+function no(){
+
+document.body.style.background="linear-gradient(#808080,#bdbdbd)";
+
+document.getElementById("message").innerHTML=
+"It's ok, I'll admit it 😿";
+
+setInterval(createRain,40);
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>0.5?"💖":"✨";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+heart.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+
+}
+
+function createRain(){
+
+const rain=document.createElement("div");
+
+rain.className="rain";
+
+rain.innerHTML="💧";
+
+rain.style.left=Math.random()*100+"vw";
+
+rain.style.fontSize="18px";
+
+rain.style.animationDuration="1s";
+
+document.body.appendChild(rain);
+
+setTimeout(()=>rain.remove(),1500);
+
+}
+
+</script>
+
+</body>
+</html>
+const yesMusic = new Audio("poprak.mp3");
+const noMusic = new Audio("kamtob.mp3");
+
+function yes(){
+    noMusic.pause();
+    noMusic.currentTime = 0;
+    yesMusic.play();
+    // โค้ดเอฟเฟกต์ Yes...
+
+
+function no(){
+    yesMusic.pause();
+    yesMusic.currentTime = 0;
+    noMusic.play();
+    // โค้ดเอฟเฟกต์ No...
+}
